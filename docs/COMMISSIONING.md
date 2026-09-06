@@ -1,6 +1,6 @@
 # Panel inspection and commissioning record
 
-Concept draft; every physical inspection below is pending. No signatures are fabricated.
+Inspection plan for the proposed panel. Physical checks have not started.
 
 | Check | Evidence to retain | Result |
 |---|---|---|

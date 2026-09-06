@@ -1,48 +1,63 @@
-# Industrial Control Panel & Commissioning Rig
+# Machine Control Panel Study
 
-**Simulation & concept design Â· Revision A Â· 2026**
+A preliminary electrical design for a small conveyor and servo-indexing station.
+The repository contains a power-distribution concept, a component list, DC load and
+wire schedules, and a Python calculation for supply capacity and branch voltage drop.
 
-A conceptual machine-control panel with a preliminary BOM, wire schedule and tested DC engineering calculations.
+The useful result at this stage is identifying where the design is tight. The remote
+I/O branch is close to the chosen drop target, and the supply has limited room for
+additional steady-state loads after reserving capacity.
 
-![Engineering architecture](assets/architecture.svg)
+## DC budget
 
-## Run in under a minute
+| Item | Calculated value |
+|---|---:|
+| Total scheduled load | 7.4 A |
+| Proposed 24 V supply | 10 A |
+| Usable capacity after 20% reserve | 8.0 A |
+| Margin below usable capacity | 0.6 A |
+| Largest branch drop: remote I/O, A2 | 0.672 V / 2.8% |
 
-Requires Python 3.10+; no third-party packages, PLC license or hardware is needed.
-From this repository's root:
+![Supply budget and branch voltage drop](assets/trace.png)
+
+The drop calculation uses round-trip conductor length and copper resistivity at 20°C:
+`drop = current × 2 × one-way length × resistivity / area`.
+The 3% target is a project assumption. Shared feeder drop, connection resistance,
+temperature rise and transient loads are not included, so A2 needs another check before
+its conductor size is finalized.
+
+## Run the calculations
+
+Python 3.10 or later, standard library only:
 
 ```sh
 python -m unittest discover -s tests -v
 python demo.py
 ```
 
-The demo writes reproducible evidence to `results/`. GitHub Actions runs the same
-commands on push and pull requests. Review [local verification](results/verification.txt).
+Change `data/loads.csv` to try a different load, cable length or conductor area.
+The report is written to [calculations.json](results/calculations.json). Eight tests
+cover a known voltage-drop case, the supply budget, excessive drop and invalid or
+duplicate schedule entries.
 
-## Engineering package
+## Design files
 
-- [Design basis and behavior](docs/DESIGN.md)
-- [Architecture drawing](assets/architecture.svg)
-- [Commissioning plan](docs/COMMISSIONING.md)
-- [Evidence register](docs/EVIDENCE.md)
-- [Primary references](docs/REFERENCES.md)
-- [Example output](results/calculations.json)
-- Source and schedules: model.py, data/bom.csv, data/loads.csv, data/wires.csv
+| File | Contents |
+|---|---|
+| [Power concept](assets/architecture.svg) | Incoming supply, drive branches and DC distribution |
+| [BOM](data/bom.csv) | Component functions and selection items still open |
+| [Load schedule](data/loads.csv) | Five DC load groups |
+| [Wire schedule](data/wires.csv) | Twelve preliminary supply/return connections |
+| [Calculation code](model.py) | Voltage drop, supply budget and schedule checks |
+| [Design notes](docs/DESIGN.md) | Assumptions and electrical review items |
 
-## What is demonstrated
+## Work still required
 
-Executable engineering logic, abnormal-condition tests, documented assumptions and
-reviewable evidence. All traces are generated from the Python model. Native vendor
-compilation, real fieldbus operation, hardware commissioning, drive tuning and
-electrical/safety certification have not been performed. See the evidence register
-for the exact boundary. PLC source, where included, is an uncompiled integration draft.
+The 400 VAC incoming supply is an assumption. Available fault current, exact catalog
+numbers, protective-device selection, conductor ampacity and enclosure thermal design
+have not been established. No panel SCCR is assigned. The SVG and CSV files are concept
+documents, not AutoCAD Electrical drawings or construction wiring instructions.
 
-## Model results
-
-![Reproducible model results](assets/trace.png)
-
-## Review this project
-
-Start with the design basis, inspect the tests, then run the demo and compare its
-outputs with the saved evidence. Change one assumption and rerun the tests to explore
-the response. Close the commissioning gates before advancing to hardware.
+NFPA 79, IEC 60204-1 and UL 508A are listed as design-review references; compliance has
+not been assessed. The [inspection plan](docs/COMMISSIONING.md) lists the remaining
+physical checks. See [test status](docs/EVIDENCE.md) and [references](docs/REFERENCES.md).
