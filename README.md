@@ -61,3 +61,7 @@ documents, not AutoCAD Electrical drawings or construction wiring instructions.
 NFPA 79, IEC 60204-1 and UL 508A are listed as design-review references; compliance has
 not been assessed. The [inspection plan](docs/COMMISSIONING.md) lists the remaining
 physical checks. See [test status](docs/EVIDENCE.md) and [references](docs/REFERENCES.md).
+
+## Next revision
+
+[480 V supply, 20 A PSU and expanded verification plan](docs/REQUIREMENTS.md). Includes the load-schedule reconciliation and long-branch voltage-drop check.
