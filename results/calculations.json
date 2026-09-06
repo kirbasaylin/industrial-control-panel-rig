@@ -1,0 +1,55 @@
+{
+  "assumptions": {
+    "copper_rho_ohm_mm2_per_m": 0.0175,
+    "temperature_C": 20,
+    "psu_A": 10.0,
+    "reserved_fraction": 0.2,
+    "voltage_drop_target_pct": 3
+  },
+  "loads": [
+    {
+      "tag": "A1",
+      "current_A": 1.2,
+      "drop_V": 0.112,
+      "drop_pct": 0.46666666666666673,
+      "within_3pct_design_target": true
+    },
+    {
+      "tag": "A2",
+      "current_A": 2.4,
+      "drop_V": 0.672,
+      "drop_pct": 2.8000000000000003,
+      "within_3pct_design_target": true
+    },
+    {
+      "tag": "K1",
+      "current_A": 1.0,
+      "drop_V": 0.18666666666666668,
+      "drop_pct": 0.7777777777777778,
+      "within_3pct_design_target": true
+    },
+    {
+      "tag": "H1",
+      "current_A": 0.8,
+      "drop_V": 0.11200000000000003,
+      "drop_pct": 0.4666666666666668,
+      "within_3pct_design_target": true
+    },
+    {
+      "tag": "Y1",
+      "current_A": 2.0,
+      "drop_V": 0.46666666666666673,
+      "drop_pct": 1.9444444444444446,
+      "within_3pct_design_target": true
+    }
+  ],
+  "total_current_A": 7.4,
+  "usable_current_A": 8.0,
+  "psu_budget_pass": true,
+  "voltage_drop_pass": true,
+  "evidence": "Preliminary arithmetic only. Branch drops exclude common feeder, connectors and transients.",
+  "sccr": "UNDETERMINED",
+  "ampacity": "NOT EVALUATED",
+  "protection_coordination": "PENDING",
+  "wire_rows_checked": 12
+}

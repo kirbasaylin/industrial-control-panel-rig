@@ -1,0 +1,17 @@
+Local Python verification | 2026-09-05
+Python 3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]
+Command: python -m unittest discover -s tests -v
+
+test_budget_matches_schedule (test_model.PanelTests.test_budget_matches_schedule) ... ok
+test_duplicate_wires_rejected (test_model.PanelTests.test_duplicate_wires_rejected) ... ok
+test_invalid_area (test_model.PanelTests.test_invalid_area) ... ok
+test_known_loop_drop (test_model.PanelTests.test_known_loop_drop) ... ok
+test_long_run_fails_drop_target (test_model.PanelTests.test_long_run_fails_drop_target) ... ok
+test_undersized_psu_fails (test_model.PanelTests.test_undersized_psu_fails) ... ok
+test_wire_schedule (test_model.PanelTests.test_wire_schedule) ... ok
+test_zero_length (test_model.PanelTests.test_zero_length) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.017s
+
+OK

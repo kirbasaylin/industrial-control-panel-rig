@@ -1,0 +1,14 @@
+tag,description,quantity,selection_status
+Q0,Main disconnect,1,Rating pending feeder and fault-current study
+Q1,VFD branch protection,1,Select from drive manufacturer coordination table
+Q2,Servo branch protection,1,Select from drive manufacturer coordination table
+Q3,24 V PSU input protection,1,Select per PSU manufacturer
+PS1,24 VDC 10 A supply conceptual,1,Input range and overload behavior pending
+A1,PLC conceptual Siemens family,1,Exact catalog number pending
+A2,Distributed IO station,1,Exact module count pending IO schedule
+DRV1,Conveyor VFD 0.75 kW conceptual,1,Nameplate current and duty pending
+DRV2,Indexer servo drive conceptual,1,Motor torque inertia and braking study pending
+SR1,Safety logic and monitored outputs,1,Risk assessment and safety architecture pending
+X1,24 V distribution terminal group,1,Rating and count pending
+PE1,Protective bonding bar,1,Conductor and enclosure study pending
+ENC1,Enclosure and backplate,1,Thermal ingress and dimensions pending
